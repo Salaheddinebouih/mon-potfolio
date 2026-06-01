@@ -1,0 +1,17 @@
+# GitLab CI/CD - Déploiement automatique sur GitLab Pages
+# Le site sera accessible sur : https://<username>.gitlab.io/<project-name>
+
+pages:
+  stage: deploy
+  script:
+    # Créer le dossier public (requis par GitLab Pages)
+    - mkdir -p public
+    # Copier les fichiers du site dans le dossier public
+    - cp index.html public/
+    - cp -r assets public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    # Déployer uniquement sur la branche main
+    - if: $CI_COMMIT_BRANCH == "main"
